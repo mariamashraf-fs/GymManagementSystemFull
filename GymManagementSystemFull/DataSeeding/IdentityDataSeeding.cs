@@ -5,62 +5,64 @@ namespace GymManagementSystemFull.DataSeeding
 {
     public static class IdentityDataSeeding
     {
-
-        public static async Task SeedIdentityAsync(UserManager<ApplicationUser> userManager
-            ,RoleManager<IdentityRole>roleManager
-            ,ILogger logger)
+        public static async Task SeedIdentityAsync(UserManager<ApplicationUser> userManager,
+            RoleManager<IdentityRole> roleManager,
+            ILogger logger,
+            string? adminPassword)
         {
-            if(!roleManager.Roles.Any())
+            if (!roleManager.Roles.Any())
             {
                 await roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
                 await roleManager.CreateAsync(new IdentityRole("Admin"));
             }
 
-            if(!userManager.Users.Any())
+            if (userManager.Users.Any())
+                return;
+
+            if (string.IsNullOrWhiteSpace(adminPassword))
             {
-                var superAdmin = new ApplicationUser()
-                {
-                    FirstName = "Mariam",
-                    LastName = "Ashraf",
-                    Email = "mariamashraffffff999@gmail.com",
-                    UserName = "Mariam_Ashraf",
-                    PhoneNumber = "01026937777",
-                };
-                var Admin01 = new ApplicationUser()
-                {
-                    FirstName = "Zyad",
-                    LastName = "Ahmed",
-                    Email = "Ziad12@gmail.com",
-                    UserName = "Ziad_Ahmed",
-                    PhoneNumber = "010708155871",
-
-                };
-                var Admin02 = new ApplicationUser()
-                {
-                    FirstName = "Hassan",
-                    LastName = "Ahmed",
-                    Email = "Hass12@gmail.com",
-                    UserName = "Hassan_Ahmed",
-                    PhoneNumber = "010708635871",
-
-                };
-                var result = await userManager.CreateAsync(superAdmin, "P@ssw0rd");
-
-                if (result.Succeeded)
-                    await userManager.AddToRoleAsync(superAdmin, "SuperAdmin");
-
-                var result01 = await userManager.CreateAsync(Admin01, "P@ssw0rd");
-
-                if (result01.Succeeded)
-                    await userManager.AddToRoleAsync(Admin01, "Admin");
-
-                var result02 = await userManager.CreateAsync(Admin02, "P@ssw0rd");
-
-                if (result.Succeeded)
-                    await userManager.AddToRoleAsync(Admin02, "Admin");
-
-                logger.LogInformation($"Users and Roles Success to Seeded");
+                logger.LogWarning("SeedAdmin:Password is not set. Users were not seeded.");
+                return;
             }
+
+            var superAdmin = new ApplicationUser()
+            {
+                FirstName = "Mariam",
+                LastName = "Ashraf",
+                Email = "superadmin@gym.com",
+                UserName = "Mariam_Ashraf",
+                PhoneNumber = "01000000001",
+            };
+            var admin01 = new ApplicationUser()
+            {
+                FirstName = "Zyad",
+                LastName = "Ahmed",
+                Email = "admin1@gym.com",
+                UserName = "Ziad_Ahmed",
+                PhoneNumber = "01000000002",
+            };
+            var admin02 = new ApplicationUser()
+            {
+                FirstName = "Hassan",
+                LastName = "Ahmed",
+                Email = "admin2@gym.com",
+                UserName = "Hassan_Ahmed",
+                PhoneNumber = "01000000003",
+            };
+
+            var result = await userManager.CreateAsync(superAdmin, adminPassword);
+            if (result.Succeeded)
+                await userManager.AddToRoleAsync(superAdmin, "SuperAdmin");
+
+            var result01 = await userManager.CreateAsync(admin01, adminPassword);
+            if (result01.Succeeded)
+                await userManager.AddToRoleAsync(admin01, "Admin");
+
+            var result02 = await userManager.CreateAsync(admin02, adminPassword);
+            if (result02.Succeeded)
+                await userManager.AddToRoleAsync(admin02, "Admin");
+
+            logger.LogInformation("Users and roles seeded successfully");
         }
     }
 }

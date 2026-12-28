@@ -46,7 +46,7 @@ namespace GymManagementSystemFull.Extensions
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
 
-            await IdentityDataSeeding.SeedIdentityAsync( userManager,roleManager, logger);
+            await IdentityDataSeeding.SeedIdentityAsync(userManager, roleManager, logger, app.Configuration["SeedAdmin:Password"]);
 
         }
 

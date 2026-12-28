@@ -45,7 +45,7 @@ GymManagementSystemFull/
 ## Getting Started
 
 ### Prerequisites
-- .NET SDK
+- .NET 9 SDK
 - SQL Server
 - EF Core CLI (`dotnet tool install --global dotnet-ef`)
 
@@ -54,7 +54,7 @@ GymManagementSystemFull/
    ```bash
    git clone https://github.com/mariamashraf-fs/GymManagementSystemFull.git
    ```
-2. Set your SQL Server connection string in `appsettings.json` (default is `.\\SQLEXPRESS`).
+2. Set your SQL Server connection string in `appsettings.Development.json` (default is `.\SQLEXPRESS`).
 3. Configure mail settings using **User Secrets**.
 4. From the web project folder (`GymManagementSystemFull`), run:
    ```bash
